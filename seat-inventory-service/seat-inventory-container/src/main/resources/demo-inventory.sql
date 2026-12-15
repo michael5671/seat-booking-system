@@ -1,0 +1,13 @@
+INSERT INTO ticket_event (id, title)
+VALUES ('00000000-0000-4000-8000-000000000101', 'Demo concert')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO performance (id, event_id, starts_at, currency)
+VALUES ('00000000-0000-4000-8000-000000000102', '00000000-0000-4000-8000-000000000101',
+        CURRENT_TIMESTAMP + INTERVAL '7 days', 'USD')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO performance_seat (performance_id, code, price_minor)
+VALUES ('00000000-0000-4000-8000-000000000102', 'A12', 5000),
+       ('00000000-0000-4000-8000-000000000102', 'A13', 5000)
+ON CONFLICT (performance_id, code) DO NOTHING;

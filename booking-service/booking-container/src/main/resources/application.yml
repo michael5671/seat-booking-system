@@ -1,0 +1,45 @@
+server:
+  address: ${TICKET_BIND_ADDRESS:127.0.0.1}
+  port: 8191
+spring:
+  datasource:
+    url: ${BOOKING_DB_URL}
+    username: ${BOOKING_DB_USERNAME}
+    password: ${BOOKING_DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+kafka-config:
+  bootstrap-servers: ${TICKET_KAFKA_SERVERS:localhost:19092,localhost:29092,localhost:39092}
+  schema-registry-url-key: schema.registry.url
+  schema-registry-url: ${TICKET_SCHEMA_REGISTRY_URL:http://localhost:8081}
+  num-of-partitions: ${TICKET_KAFKA_PARTITIONS:3}
+  replication-factor: ${TICKET_KAFKA_REPLICAS:3}
+kafka-producer-config:
+  key-serializer-class: org.apache.kafka.common.serialization.StringSerializer
+  value-serializer-class: io.confluent.kafka.serializers.KafkaAvroSerializer
+  batch-size: 16384
+  batch-size-boost-factor: 1
+  linger-ms: 5
+  compression-type: none
+  acks: all
+  request-timeout-ms: 10000
+  retry-count: 3
+kafka-consumer-config:
+  key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+  auto-offset-reset: earliest
+  specific-avro-reader-key: specific.avro.reader
+  specific-avro-reader: true
+  session-timeout-ms: 10000
+  heartbeat-interval-ms: 3000
+  max-poll-interval-ms: 300000
+  max-partition-fetch-bytes-default: 1048576
+  max-partition-fetch-bytes-boost-factor: 1
+  max-poll-records: 50
+  batch-listener: false
+  auto-startup: true
+  concurrency-level: 1
+  poll-timeout-ms: 150
+ticket:
+  consumer-group: booking-seat-results

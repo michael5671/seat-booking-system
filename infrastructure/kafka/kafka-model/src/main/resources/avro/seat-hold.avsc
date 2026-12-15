@@ -1,0 +1,68 @@
+{
+  "type": "record",
+  "name": "SeatHoldMessage",
+  "namespace": "com.food.ordering.system.kafka.ticket.avro.model",
+  "fields": [
+    {
+      "name": "messageId",
+      "type": "string"
+    },
+    {
+      "name": "bookingId",
+      "type": "string"
+    },
+    {
+      "name": "performanceId",
+      "type": "string"
+    },
+    {
+      "name": "action",
+      "type": {
+        "type": "enum",
+        "name": "SeatHoldAction",
+        "symbols": [
+          "HOLD",
+          "RELEASE",
+          "CONFIRM",
+          "HELD",
+          "REJECTED",
+          "EXPIRED",
+          "RELEASED",
+          "CONFIRMED",
+          "CONFIRMATION_REJECTED"
+        ]
+      }
+    },
+    {
+      "name": "seats",
+      "type": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    {
+      "name": "amountMinor",
+      "type": "long"
+    },
+    {
+      "name": "currency",
+      "type": "string"
+    },
+    {
+      "name": "expiresAt",
+      "type": [
+        "null",
+        "long"
+      ],
+      "default": null
+    },
+    {
+      "name": "reason",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}
