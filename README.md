@@ -8,7 +8,7 @@ A backend for assigned-seat event tickets. Booking and Seat Inventory implement 
 
 ![Implemented architecture](docs/diagrams/implemented-architecture.svg)
 
-[Standalone HTML](docs/diagrams/implemented-architecture.html) · [SVG](docs/diagrams/implemented-architecture.svg)
+[](docs/diagrams/implemented-architecture.html) · [](docs/diagrams/implemented-architecture.svg)
 
 | Service | Responsibility |
 | --- | --- |
