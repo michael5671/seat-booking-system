@@ -11,8 +11,8 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.food.ordering.system</groupId>
-    <artifactId>food-ordering-system</artifactId>
+    <groupId>com.seat.booking.system</groupId>
+    <artifactId>seat-booking-system</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <packaging>pom</packaging>
@@ -35,37 +35,37 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>outbox</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>saga</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>common-domain</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>kafka-producer</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>kafka-consumer</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>kafka-model</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>kafka-config-data</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -76,22 +76,22 @@
                 <scope>test</scope>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>payment-domain-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>payment-application-service</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>payment-dataaccess</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.food.ordering.system</groupId>
+                <groupId>com.seat.booking.system</groupId>
                 <artifactId>payment-messaging</artifactId>
                 <version>${project.version}</version>
             </dependency>

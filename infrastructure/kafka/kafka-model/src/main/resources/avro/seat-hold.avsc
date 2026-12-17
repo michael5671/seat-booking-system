@@ -1,7 +1,7 @@
 {
   "type": "record",
   "name": "SeatHoldMessage",
-  "namespace": "com.food.ordering.system.kafka.ticket.avro.model",
+  "namespace": "com.seat.booking.system.kafka.ticket.avro.model",
   "fields": [
     {
       "name": "messageId",
