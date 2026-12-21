@@ -39,6 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @SpringBootTest(properties = {
         "kafka-consumer-config.auto-startup=false",
         "ticket.outbox.initial-delay-ms=3600000",
+        "ticket.hold-expiry-poll-ms=3600000",
         "ticket.outbox.cleanup-cron=-"
 }, webEnvironment = SpringBootTest.WebEnvironment.NONE)
 @DirtiesContext
@@ -135,6 +136,19 @@ class SeatInventoryPostgresTest {
                 WHERE h.performance_id = :id AND o.outbox_status = 'STARTED'
                 """, Map.of("id", performanceId)).getSingleResult();
         assertEquals(2L, started.longValue());
+    }
+
+    @Test
+    void replayedHoldCommandDoesNotCreateAnotherOutcome() {
+        var command = hold(UUID.randomUUID(), List.of("A12"));
+        submit(command);
+        submit(command);
+
+        assertEquals("HELD", stateOf("A12"));
+        var results = (Number) nativeQuery(
+                "SELECT count(*) FROM seat_hold_response_outbox WHERE saga_id = :booking",
+                Map.of("booking", command.bookingId())).getSingleResult();
+        assertEquals(1L, results.longValue());
     }
 
     @Test

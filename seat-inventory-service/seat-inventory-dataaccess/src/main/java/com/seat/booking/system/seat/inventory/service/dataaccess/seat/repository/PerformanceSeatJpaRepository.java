@@ -4,6 +4,7 @@ import com.seat.booking.system.seat.inventory.service.dataaccess.seat.entity.Per
 import com.seat.booking.system.seat.inventory.service.dataaccess.seat.entity.PerformanceSeatEntityId;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.data.repository.query.Param;
@@ -20,4 +21,15 @@ public interface PerformanceSeatJpaRepository extends Repository<PerformanceSeat
             """)
     List<PerformanceSeatEntity> findSeatsForUpdate(@Param("performanceId") UUID performanceId,
                                                   @Param("codes") List<String> codes);
+
+    @Modifying
+    @Query("""
+            update PerformanceSeatEntity seat
+            set seat.state = com.seat.booking.system.seat.inventory.service.domain.valueobject.SeatState.HELD,
+                seat.bookingId = :bookingId
+            where seat.id.performanceId = :performanceId and seat.id.code in :codes
+                and seat.state = com.seat.booking.system.seat.inventory.service.domain.valueobject.SeatState.AVAILABLE
+            """)
+    int assignAvailableSeats(@Param("bookingId") UUID bookingId, @Param("performanceId") UUID performanceId,
+                             @Param("codes") List<String> codes);
 }

@@ -1,5 +1,5 @@
 {
-    "namespace": "com.seat.booking.system.kafka.order.avro.model",
+    "namespace": "com.seat.booking.system.kafka.ticket.avro.model",
     "type": "record",
     "name": "PaymentRequestAvroModel",
     "fields": [
@@ -25,7 +25,7 @@
             }
         },
         {
-            "name": "orderId",
+            "name": "bookingId",
             "type": {
                 "type": "string",
                 "logicalType": "uuid"
@@ -48,10 +48,10 @@
             }
         },
         {
-            "name": "paymentOrderStatus",
+            "name": "paymentRequestStatus",
             "type": {
                   "type": "enum",
-                  "name": "PaymentOrderStatus",
+                  "name": "PaymentRequestStatus",
                   "symbols": ["PENDING", "CANCELLED"]
                }
         }

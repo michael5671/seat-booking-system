@@ -1,50 +1,13 @@
 # Seat hold workflow
 
-```mermaid
-sequenceDiagram
-    actor Client
-    participant B as Booking Service
-    participant BDB as Booking PostgreSQL
-    participant K as Kafka
-    participant I as Seat Inventory Service
-    participant IDB as Inventory PostgreSQL
+![Implemented seat hold flow](diagrams/seat-hold-flow.svg)
 
-    Client->>B: POST /bookings with Idempotency-Key
-    B->>BDB: Commit PENDING_HOLD and HOLD outbox row
-    B-->>Client: 202 with booking ID
-    B->>K: Dispatch HOLD
-    K->>I: Deliver seat command
-    I->>IDB: Deduplicate command and lock requested seats
-    alt Seats available and quote accepted
-        I->>IDB: Commit active hold, seat allocation and HELD outbox row
-    else Seat unavailable or quote changed
-        I->>IDB: Leave allocations intact and commit REJECTED result
-    end
-    I->>K: Dispatch hold outcome
-    K->>B: Deliver seat result
-    B->>BDB: Apply PENDING_PAYMENT or HOLD_REJECTED
-    Client->>B: GET /bookings/{id} with customerId
-    B-->>Client: Current booking state
-    opt Active hold expires
-        I->>IDB: Release held seats and commit EXPIRED result
-        I->>K: Dispatch EXPIRED
-        K->>B: Deliver expiry
-        B->>BDB: Apply HOLD_EXPIRED
-    end
-```
+[Open flow diagram](diagrams/seat-hold-flow.html) · [SVG](diagrams/seat-hold-flow.svg)
 
-```mermaid
-stateDiagram-v2
-    [*] --> PENDING_HOLD
-    PENDING_HOLD --> PENDING_PAYMENT: HELD
-    PENDING_HOLD --> HOLD_REJECTED: REJECTED
-    PENDING_HOLD --> HOLD_EXPIRED: EXPIRED or RELEASED
-    PENDING_PAYMENT --> HOLD_EXPIRED: EXPIRED or RELEASED
-    HOLD_REJECTED --> [*]
-    HOLD_EXPIRED --> [*]
-```
+`POST /bookings` creates a `PENDING_HOLD` booking and a `HOLD` outbox row in one transaction, then returns `202`. The outbox dispatcher publishes to `ticket-seat-hold-commands`. Seat Inventory deduplicates the command, locks requested seats in seat-code order, and either holds the entire selection or rejects it. It writes the result and its outbox row together. The result travels through `ticket-seat-hold-results`, and Booking applies `PENDING_PAYMENT` or `HOLD_REJECTED`. Both topics use booking ID as the Kafka key.
 
-- Booking publishes `HOLD` on `ticket-seat-hold-commands`. Inventory publishes the outcome on `ticket-seat-hold-results`. Both use booking ID as the key.
-- Inventory locks seats in seat-code order and reserves the whole selection in one transaction. A conflicting seat or changed quote rejects the request.
-- The outbox writes `STARTED` with the business change and marks it `COMPLETED` after Kafka acknowledges. Consumers handle repeated delivery using persisted IDs or state transitions.
-- Expiry returns the seats to `AVAILABLE`. Inventory also handles `CONFIRM` and `RELEASE`. The [planned Saga](payment-saga.md) will call them from Booking after payment outcomes.
+![Implemented booking hold states](diagrams/booking-state.svg)
+
+[Open state diagram](diagrams/booking-state.html) · [SVG](diagrams/booking-state.svg)
+
+An active hold that expires releases its seats and sends `EXPIRED`; Booking then applies `HOLD_EXPIRED`. The [Payment Saga](payment-saga.md) sends `CONFIRM` after payment succeeds or `RELEASE` after payment fails. Booking and Inventory use scheduled outbox dispatch by default; PostgreSQL CDC can be enabled instead. Consumers tolerate repeated delivery through persisted command IDs or guarded state transitions.

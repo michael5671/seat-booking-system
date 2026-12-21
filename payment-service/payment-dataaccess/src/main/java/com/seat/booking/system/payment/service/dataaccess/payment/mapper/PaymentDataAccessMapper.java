@@ -2,7 +2,7 @@ package com.seat.booking.system.payment.service.dataaccess.payment.mapper;
 
 import com.seat.booking.system.domain.valueobject.CustomerId;
 import com.seat.booking.system.domain.valueobject.Money;
-import com.seat.booking.system.domain.valueobject.OrderId;
+import com.seat.booking.system.domain.valueobject.BookingId;
 import com.seat.booking.system.payment.service.dataaccess.payment.entity.PaymentEntity;
 import com.seat.booking.system.payment.service.domain.entity.Payment;
 import com.seat.booking.system.payment.service.domain.valueobject.PaymentId;
@@ -15,7 +15,7 @@ public class PaymentDataAccessMapper {
         return PaymentEntity.builder()
                 .id(payment.getId().getValue())
                 .customerId(payment.getCustomerId().getValue())
-                .orderId(payment.getOrderId().getValue())
+                .bookingId(payment.getBookingId().getValue())
                 .price(payment.getPrice().getAmount())
                 .status(payment.getPaymentStatus())
                 .createdAt(payment.getCreatedAt())
@@ -26,7 +26,7 @@ public class PaymentDataAccessMapper {
         return Payment.builder()
                 .paymentId(new PaymentId(paymentEntity.getId()))
                 .customerId(new CustomerId(paymentEntity.getCustomerId()))
-                .orderId(new OrderId(paymentEntity.getOrderId()))
+                .bookingId(new BookingId(paymentEntity.getBookingId()))
                 .price(new Money(paymentEntity.getPrice()))
                 .createdAt(paymentEntity.getCreatedAt())
                 .build();

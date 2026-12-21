@@ -21,7 +21,7 @@ public class KafkaMessageHelper {
         this.objectMapper = objectMapper;
     }
 
-    public <T> T getOrderEventPayload(String payload, Class<T> outputType) {
+    public <T> T getEventPayload(String payload, Class<T> outputType) {
         try {
             return objectMapper.readValue(payload, outputType);
         } catch (JsonProcessingException e) {
@@ -33,7 +33,7 @@ public class KafkaMessageHelper {
     public <T, U> BiConsumer<SendResult<String, T>, Throwable> getKafkaCallback(
             String responseTopicName, T avroModel, U outboxMessage,
             BiConsumer<U, OutboxStatus> outboxCallback,
-            String orderId, String avroModelName) {
+            String bookingId, String avroModelName) {
         return (result, ex) -> {
             if (ex != null) {
                 log.error("Error while sending {} with message: {} and outbox type: {} to topic {}",
@@ -43,9 +43,9 @@ public class KafkaMessageHelper {
             }
 
             RecordMetadata metadata = result.getRecordMetadata();
-            log.info("Received successful response from Kafka for order id: {}" +
+            log.info("Received successful response from Kafka for booking id: {}" +
                             " Topic: {} Partition: {} Offset: {} Timestamp: {}",
-                    orderId,
+                    bookingId,
                     metadata.topic(),
                     metadata.partition(),
                     metadata.offset(),

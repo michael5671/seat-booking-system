@@ -29,8 +29,8 @@ public class PaymentRepositoryImpl implements PaymentRepository {
     }
 
     @Override
-    public Optional<Payment> findByOrderId(UUID orderId) {
-        return paymentJpaRepository.findByOrderId(orderId)
+    public Optional<Payment> findByBookingId(UUID bookingId) {
+        return paymentJpaRepository.findByBookingId(bookingId)
                 .map(paymentDataAccessMapper::paymentEntityToPayment);
     }
 }

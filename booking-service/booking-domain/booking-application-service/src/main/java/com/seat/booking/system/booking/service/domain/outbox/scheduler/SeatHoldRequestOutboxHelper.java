@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.util.Optional;
+import java.util.List;
 
 @Component
 public class SeatHoldRequestOutboxHelper {
@@ -35,8 +35,8 @@ public class SeatHoldRequestOutboxHelper {
     }
 
     @Transactional
-    public Optional<SeatHoldRequestOutboxMessage> getStartedOutboxMessage() {
-        return repository.findNextByOutboxStatus(OutboxStatus.STARTED);
+    public List<SeatHoldRequestOutboxMessage> getStartedOutboxMessages() {
+        return repository.findBatchByOutboxStatus(OutboxStatus.STARTED);
     }
 
     @Transactional

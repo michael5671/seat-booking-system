@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_slot_wal_keep_size=512MB"]
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_DB: inventory_bench
+    ports:
+      - "127.0.0.1:45433:5432"
+    volumes:
+      - benchmark-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "inventory_bench"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  zookeeper:
+    ports: !override
+      - "127.0.0.1:42181:2181"
+    volumes: !override
+      - benchmark-zookeeper-data:/var/lib/zookeeper/data
+      - benchmark-zookeeper-log:/var/lib/zookeeper/log
+
+  kafka-broker-1:
+    ports: !override
+      - "127.0.0.1:19092:19092"
+    volumes: !override
+      - benchmark-kafka-1:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "cub", "kafka-ready", "-b", "kafka-broker-1:9092", "3", "10"]
+      interval: 4s
+      timeout: 15s
+      retries: 25
+
+  kafka-broker-2:
+    ports: !override
+      - "127.0.0.1:29092:29092"
+    volumes: !override
+      - benchmark-kafka-2:/var/lib/kafka/data
+
+  kafka-broker-3:
+    ports: !override
+      - "127.0.0.1:39092:39092"
+    volumes: !override
+      - benchmark-kafka-3:/var/lib/kafka/data
+
+  schema-registry:
+    depends_on: !override
+      kafka-broker-1:
+        condition: service_healthy
+      kafka-broker-2:
+        condition: service_started
+      kafka-broker-3:
+        condition: service_started
+    ports: !override
+      - "127.0.0.1:45882:8081"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://schema-registry:8081/subjects"]
+      interval: 3s
+      timeout: 5s
+      retries: 25
+
+  kafka-manager:
+    ports: !override
+      - "127.0.0.1:49000:9000"
+
+volumes:
+  benchmark-postgres:
+  benchmark-zookeeper-data:
+  benchmark-zookeeper-log:
+  benchmark-kafka-1:
+  benchmark-kafka-2:
+  benchmark-kafka-3:

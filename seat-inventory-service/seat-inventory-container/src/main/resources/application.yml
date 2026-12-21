@@ -36,10 +36,10 @@ kafka-consumer-config:
   max-poll-interval-ms: 300000
   max-partition-fetch-bytes-default: 1048576
   max-partition-fetch-bytes-boost-factor: 1
-  max-poll-records: 50
-  batch-listener: false
+  max-poll-records: 500
+  batch-listener: true
   auto-startup: true
-  concurrency-level: 1
+  concurrency-level: 3
   poll-timeout-ms: 150
 ticket:
   consumer-group: inventory-seat-commands

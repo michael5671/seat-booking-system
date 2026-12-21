@@ -2,6 +2,7 @@ package com.seat.booking.system.booking.service.domain.entity;
 
 import com.seat.booking.system.booking.service.domain.valueobject.BookingStatus;
 import com.seat.booking.system.booking.service.domain.valueobject.SeatHoldOutcome;
+import com.seat.booking.system.domain.valueobject.PaymentStatus;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -25,7 +26,13 @@ public record Booking(UUID id, UUID customerId, UUID performanceId, List<String>
             return this;
         }
         return new Booking(id, customerId, performanceId, seats, amountMinor, currency,
-                next, expiry == null ? holdExpiresAt : expiry, reason);
+                next, expiry == null ? holdExpiresAt : expiry, reason == null ? this.reason : reason);
+    }
+
+    public Booking apply(PaymentStatus result, String reason) {
+        var next = status.after(result);
+        return next == status ? this : new Booking(id, customerId, performanceId, seats, amountMinor, currency,
+                next, holdExpiresAt, reason == null || reason.isBlank() ? this.reason : reason);
     }
 
     public boolean matches(UUID customer, UUID performance, List<String> requestedSeats, long amount,

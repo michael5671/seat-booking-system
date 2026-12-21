@@ -1,117 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="625" viewBox="0 0 1120 625" role="img" aria-labelledby="architecture-title architecture-description" class="architecture-diagram">
-  <title id="architecture-title">Seat Booking System — Implemented Architecture</title>
-  <desc id="architecture-description">The HTTP client uses Booking and Seat Inventory. Each service uses its own PostgreSQL database. Booking publishes seat hold commands to Kafka and receives results from Seat Inventory. Payment consumes payment requests and publishes responses on its existing order-based topics.</desc>
-  <style>
-    .architecture-diagram {
-      --paper: #ffffff;
-      --surface: #f5f6f7;
-      --ink: #1e2329;
-      --secondary: #454c55;
-      --border: #858c94;
-      --line: #525a64;
-      font-family: system-ui, sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      .architecture-diagram {
-        --paper: #1b1d20;
-        --surface: #25282c;
-        --ink: #f1f3f5;
-        --secondary: #c8cdd3;
-        --border: #777f88;
-        --line: #afb7c0;
-      }
-    }
-    .architecture-diagram text { fill: var(--ink); }
-    .architecture-diagram .title { font-size: 25px; font-weight: 650; }
-    .architecture-diagram .service-name { font-size: 19px; font-weight: 650; }
-    .architecture-diagram .database-name { font-size: 13px; font-weight: 650; }
-    .architecture-diagram .detail { font-size: 13px; fill: var(--secondary); }
-    .architecture-diagram .edge-label { font-size: 13px; fill: var(--secondary); }
-    .architecture-diagram .topic-name { font: 600 13px ui-monospace, Consolas, monospace; }
-    .architecture-diagram .centered { text-anchor: middle; }
-    .architecture-diagram .background { fill: var(--paper); }
-    .architecture-diagram .box, .architecture-diagram .service, .architecture-diagram .database,
-    .architecture-diagram .topic, .architecture-diagram .bus { stroke: var(--border); stroke-width: 1; }
-    .architecture-diagram .box, .architecture-diagram .database, .architecture-diagram .topic { fill: var(--paper); }
-    .architecture-diagram .service, .architecture-diagram .bus { fill: var(--surface); }
-    .architecture-diagram .connector { fill: none; stroke: var(--line); stroke-width: 1.4; }
-    .architecture-diagram .arrow { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  </style>
-  <defs>
-    <marker id="architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path class="arrow" d="M 2 1 L 9 5 L 2 9"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="1120" height="625" rx="0" class="background" />
-  <text x="44" y="39" class="title" >Seat Booking System</text>
-  <text x="44" y="66" class="detail" >Implemented architecture</text>
-  <rect x="44" y="79" width="676" height="39" rx="5" class="box" data-node="node"/>
-  <text x="382" y="104" class="database-name centered" >HTTP client</text>
-  <path d="M 204 118 V 160" class="connector" marker-end="url(#architecture-arrow)"/>
-  <path d="M 560 118 V 160" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="217" y="144" class="edge-label" >/bookings</text>
-  <text x="573" y="144" class="edge-label" >GET /performances/{id}</text>
-  <g aria-label="Booking Service">
-  <rect x="44" y="163" width="320" height="68" rx="5" class="service" data-node="node"/>
-  <text x="62" y="189" class="service-name" >Booking Service</text>
-  <text x="62" y="212" class="detail" >HTTP bookings · request outbox</text>
-  <path d="M 293 231 V 281" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="305" y="259" class="edge-label" >SQL</text>
-  <rect x="225" y="284" width="139" height="59" rx="5" class="database" data-node="node"/>
-  <text x="236" y="307" class="database-name" >Booking database</text>
-  <text x="236" y="327" class="detail" >PostgreSQL</text>
-  <path d="M 101 231 V 279" class="connector"/>
-  <path d="M 101 305 V 411" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="101" y="296" class="edge-label centered" >Publish hold</text>
-  <path d="M 177 349 V 234" class="connector" marker-end="url(#architecture-arrow)"/>
-  <path d="M 177 414 V 375" class="connector"/>
-  <text x="177" y="367" class="edge-label centered" >Consume result</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" role="img" aria-labelledby="t d">
+  <title id="t">Seat booking architecture</title>
+  <desc id="d">Client calls Booking by HTTP. Booking, Seat Inventory and Payment communicate through Kafka. Each service owns a PostgreSQL database and a transactional outbox.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#64748b"/></marker></defs>
+  <rect width="1060" height="520" fill="#f8fafc"/>
+  <text x="32" y="46" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17233b">Seat booking architecture</text>
+  <text x="32" y="73" font-family="Arial,sans-serif" font-size="13" fill="#52637b">Booking coordinates the Saga; services exchange commands and outcomes through Kafka.</text>
+  <g fill="none" stroke="#64748b" stroke-width="2">
+    <path d="M170 266 H222" marker-end="url(#arrow)"/>
+    <path d="M332 224 V166 H420" marker-end="url(#arrow)"/>
+    <path d="M602 176 V224" marker-end="url(#arrow)"/>
+    <path d="M882 176 V224" marker-end="url(#arrow)"/>
+    <path d="M332 318 V390" marker-end="url(#arrow)"/>
+    <path d="M602 318 V390" marker-end="url(#arrow)"/>
+    <path d="M882 318 V390" marker-end="url(#arrow)"/>
   </g>
-  <g aria-label="Seat Inventory Service">
-  <rect x="400" y="163" width="320" height="68" rx="5" class="service" data-node="node"/>
-  <text x="418" y="189" class="service-name" >Seat Inventory Service</text>
-  <text x="418" y="212" class="detail" >HTTP performances · response outbox</text>
-  <path d="M 649 231 V 281" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="661" y="259" class="edge-label" >SQL</text>
-  <rect x="581" y="284" width="139" height="59" rx="5" class="database" data-node="node"/>
-  <text x="592" y="307" class="database-name" >Inventory database</text>
-  <text x="592" y="327" class="detail" >PostgreSQL</text>
-  <path d="M 457 279 V 234" class="connector" marker-end="url(#architecture-arrow)"/>
-  <path d="M 457 414 V 305" class="connector"/>
-  <text x="457" y="296" class="edge-label centered" >Consume hold</text>
-  <path d="M 533 231 V 349" class="connector"/>
-  <path d="M 533 375 V 411" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="533" y="367" class="edge-label centered" >Publish result</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="32" y="238" width="138" height="56" rx="7" fill="#fff" stroke="#cbd5e1"/><text x="101" y="272" fill="#17233b" font-size="16" font-weight="700">Client</text>
+    <rect x="420" y="106" width="570" height="70" rx="8" fill="#fff" stroke="#94a3b8"/><text x="705" y="135" fill="#17233b" font-size="17" font-weight="700">Kafka + Avro</text><text x="705" y="157" fill="#52637b" font-size="12">seat commands/results · payment requests/responses</text>
+    <rect x="222" y="224" width="220" height="94" rx="8" fill="#e8f0ff" stroke="#2563eb" stroke-width="2"/><text x="332" y="261" fill="#17233b" font-size="18" font-weight="700">Booking</text><text x="332" y="285" fill="#52637b" font-size="12">REST · Saga · tickets</text>
+    <rect x="492" y="224" width="220" height="94" rx="8" fill="#fff" stroke="#94a3b8"/><text x="602" y="261" fill="#17233b" font-size="18" font-weight="700">Seat Inventory</text><text x="602" y="285" fill="#52637b" font-size="12">holds · seat state</text>
+    <rect x="772" y="224" width="220" height="94" rx="8" fill="#fff" stroke="#94a3b8"/><text x="882" y="261" fill="#17233b" font-size="18" font-weight="700">Payment</text><text x="882" y="285" fill="#52637b" font-size="12">credit ledger</text>
+    <rect x="222" y="390" width="220" height="72" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="332" y="419" fill="#17233b" font-size="15" font-weight="700">PostgreSQL</text><text x="332" y="441" fill="#52637b" font-size="12">booking · tickets · outbox</text>
+    <rect x="492" y="390" width="220" height="72" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="602" y="419" fill="#17233b" font-size="15" font-weight="700">PostgreSQL</text><text x="602" y="441" fill="#52637b" font-size="12">seats · holds · outbox</text>
+    <rect x="772" y="390" width="220" height="72" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="882" y="419" fill="#17233b" font-size="15" font-weight="700">PostgreSQL</text><text x="882" y="441" fill="#52637b" font-size="12">payments · credit · outbox</text>
   </g>
-  <g aria-label="Payment Service">
-  <rect x="756" y="163" width="320" height="68" rx="5" class="service" data-node="node"/>
-  <text x="774" y="189" class="service-name" >Payment Service</text>
-  <text x="774" y="212" class="detail" >Existing order-based payment contract</text>
-  <path d="M 1005 231 V 281" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="1017" y="259" class="edge-label" >SQL</text>
-  <rect x="937" y="284" width="139" height="59" rx="5" class="database" data-node="node"/>
-  <text x="948" y="307" class="database-name" >Payment database</text>
-  <text x="948" y="327" class="detail" >PostgreSQL</text>
-  <path d="M 813 279 V 234" class="connector" marker-end="url(#architecture-arrow)"/>
-  <path d="M 813 414 V 305" class="connector"/>
-  <text x="813" y="296" class="edge-label centered" >Consume request</text>
-  <path d="M 889 231 V 349" class="connector"/>
-  <path d="M 889 375 V 411" class="connector" marker-end="url(#architecture-arrow)"/>
-  <text x="889" y="367" class="edge-label centered" >Publish response</text>
-  </g>
-  <rect x="44" y="414" width="1032" height="190" rx="5" class="bus" data-frame="frame"/>
-  <text x="64" y="445" class="service-name" >Kafka</text>
-  <text x="146" y="445" class="detail" >Avro schemas via Schema Registry</text>
-  <rect x="64" y="464" width="482" height="47" rx="5" class="topic" data-node="node"/>
-  <text x="76" y="483" class="topic-name" >ticket-seat-hold-commands</text>
-  <text x="76" y="501" class="detail" >Booking → Seat Inventory</text>
-  <rect x="574" y="464" width="482" height="47" rx="5" class="topic" data-node="node"/>
-  <text x="586" y="483" class="topic-name" >ticket-seat-hold-results</text>
-  <text x="586" y="501" class="detail" >Seat Inventory → Booking</text>
-  <rect x="64" y="522" width="482" height="47" rx="5" class="topic" data-node="node"/>
-  <text x="76" y="541" class="topic-name" >payment-request</text>
-  <text x="76" y="559" class="detail" >Consumed by Payment</text>
-  <rect x="574" y="522" width="482" height="47" rx="5" class="topic" data-node="node"/>
-  <text x="586" y="541" class="topic-name" >payment-response</text>
-  <text x="586" y="559" class="detail" >Published by Payment</text>
+  <text x="32" y="499" font-family="Arial,sans-serif" font-size="12" fill="#52637b">Transactional outboxes publish to Kafka; dispatch uses schedulers by default, with optional CDC for Booking and Inventory.</text>
 </svg>

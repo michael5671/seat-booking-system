@@ -1,0 +1,25 @@
+package com.seat.booking.system.booking.service.domain.outbox.scheduler;
+
+import com.seat.booking.system.outbox.OutboxScheduler;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+@Slf4j
+@Component
+public class PaymentRequestOutboxCleanerScheduler implements OutboxScheduler {
+    private final PaymentRequestOutboxHelper helper;
+
+    public PaymentRequestOutboxCleanerScheduler(PaymentRequestOutboxHelper helper) {
+        this.helper = helper;
+    }
+
+    @Override
+    @Scheduled(cron = "${ticket.outbox.cleanup-cron:@midnight}", zone = "UTC")
+    public void processOutboxMessage() {
+        int deleted = helper.deleteCompletedOutboxMessages();
+        if (deleted > 0) {
+            log.info("Deleted {} PaymentRequestOutboxMessage!", deleted);
+        }
+    }
+}

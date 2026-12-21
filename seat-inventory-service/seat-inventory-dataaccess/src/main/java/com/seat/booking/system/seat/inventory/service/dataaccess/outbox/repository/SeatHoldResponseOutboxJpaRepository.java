@@ -9,12 +9,12 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 public interface SeatHoldResponseOutboxJpaRepository extends JpaRepository<SeatHoldResponseOutboxEntity, UUID> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    Optional<SeatHoldResponseOutboxEntity> findFirstByOutboxStatusOrderByCreatedAtAscIdAsc(OutboxStatus status);
+    List<SeatHoldResponseOutboxEntity> findTop50ByOutboxStatusOrderByCreatedAtAscIdAsc(OutboxStatus status);
 
     @Modifying
     @Query("delete from SeatHoldResponseOutboxEntity entry where entry.outboxStatus = :status")

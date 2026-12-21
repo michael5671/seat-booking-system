@@ -21,7 +21,7 @@ public class PaymentEntity {
     @Id
     private UUID id;
     private UUID customerId;
-    private UUID orderId;
+    private UUID bookingId;
     private BigDecimal price;
     @Enumerated(EnumType.STRING)
     private PaymentStatus status;

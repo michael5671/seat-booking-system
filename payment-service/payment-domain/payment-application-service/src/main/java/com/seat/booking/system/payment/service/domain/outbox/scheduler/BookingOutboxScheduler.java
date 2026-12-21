@@ -2,7 +2,7 @@ package com.seat.booking.system.payment.service.domain.outbox.scheduler;
 
 import com.seat.booking.system.outbox.OutboxScheduler;
 import com.seat.booking.system.outbox.OutboxStatus;
-import com.seat.booking.system.payment.service.domain.outbox.model.OrderOutboxMessage;
+import com.seat.booking.system.payment.service.domain.outbox.model.BookingOutboxMessage;
 import com.seat.booking.system.payment.service.domain.ports.output.message.publisher.PaymentResponseMessagePublisher;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -15,14 +15,14 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @Component
-public class OrderOutboxScheduler implements OutboxScheduler {
+public class BookingOutboxScheduler implements OutboxScheduler {
 
-    private final OrderOutboxHelper orderOutboxHelper;
+    private final BookingOutboxHelper bookingOutboxHelper;
     private final PaymentResponseMessagePublisher paymentResponseMessagePublisher;
 
-    public OrderOutboxScheduler(OrderOutboxHelper orderOutboxHelper,
+    public BookingOutboxScheduler(BookingOutboxHelper bookingOutboxHelper,
                                 PaymentResponseMessagePublisher paymentResponseMessagePublisher) {
-        this.orderOutboxHelper = orderOutboxHelper;
+        this.bookingOutboxHelper = bookingOutboxHelper;
         this.paymentResponseMessagePublisher = paymentResponseMessagePublisher;
     }
 
@@ -31,17 +31,17 @@ public class OrderOutboxScheduler implements OutboxScheduler {
     @Scheduled(fixedRateString = "${payment-service.outbox-scheduler-fixed-rate}",
             initialDelayString = "${payment-service.outbox-scheduler-initial-delay}")
     public void processOutboxMessage() {
-        Optional<List<OrderOutboxMessage>> outboxMessagesResponse =
-                orderOutboxHelper.getOrderOutboxMessageByOutboxStatus(OutboxStatus.STARTED);
+        Optional<List<BookingOutboxMessage>> outboxMessagesResponse =
+                bookingOutboxHelper.getBookingOutboxMessageByOutboxStatus(OutboxStatus.STARTED);
         if (outboxMessagesResponse.isPresent() && outboxMessagesResponse.get().size() > 0) {
-            List<OrderOutboxMessage> outboxMessages = outboxMessagesResponse.get();
-            log.info("Received {} OrderOutboxMessage with ids {}, sending to message bus!", outboxMessages.size(),
+            List<BookingOutboxMessage> outboxMessages = outboxMessagesResponse.get();
+            log.info("Received {} BookingOutboxMessage with ids {}, sending to message bus!", outboxMessages.size(),
                     outboxMessages.stream().map(outboxMessage ->
                             outboxMessage.getId().toString()).collect(Collectors.joining(",")));
-            outboxMessages.forEach(orderOutboxMessage ->
-                    paymentResponseMessagePublisher.publish(orderOutboxMessage,
-                            orderOutboxHelper::updateOutboxMessage));
-            log.info("{} OrderOutboxMessage sent to message bus!", outboxMessages.size());
+            outboxMessages.forEach(bookingOutboxMessage ->
+                    paymentResponseMessagePublisher.publish(bookingOutboxMessage,
+                            bookingOutboxHelper::updateOutboxMessage));
+            log.info("{} BookingOutboxMessage sent to message bus!", outboxMessages.size());
         }
     }
 

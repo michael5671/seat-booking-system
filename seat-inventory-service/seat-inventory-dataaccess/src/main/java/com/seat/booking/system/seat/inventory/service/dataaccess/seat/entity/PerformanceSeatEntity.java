@@ -28,11 +28,6 @@ public class PerformanceSeatEntity {
 
     private UUID bookingId;
 
-    public void holdFor(UUID bookingId) {
-        this.state = SeatState.HELD;
-        this.bookingId = bookingId;
-    }
-
     public void updateAllocation(SeatState state) {
         this.state = state;
         if (state == SeatState.AVAILABLE) {
