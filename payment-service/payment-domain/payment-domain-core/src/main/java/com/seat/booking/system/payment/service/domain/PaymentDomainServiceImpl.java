@@ -36,11 +36,11 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
         validateCreditHistory(creditEntry, creditHistories, failureMessages);
 
         if (failureMessages.isEmpty()) {
-            log.info("Payment is initiated for order id: {}", payment.getOrderId().getValue());
+            log.info("Payment is initiated for booking id: {}", payment.getBookingId().getValue());
             payment.updateStatus(PaymentStatus.COMPLETED);
             return new PaymentCompletedEvent(payment, ZonedDateTime.now(ZoneId.of(UTC)));
         } else {
-            log.info("Payment initiation is failed for order id: {}", payment.getOrderId().getValue());
+            log.info("Payment initiation is failed for booking id: {}", payment.getBookingId().getValue());
             payment.updateStatus(PaymentStatus.FAILED);
             return new PaymentFailedEvent(payment, ZonedDateTime.now(ZoneId.of(UTC)), failureMessages);
         }
@@ -56,11 +56,11 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
         updateCreditHistory(payment, creditHistories, TransactionType.CREDIT);
 
        if (failureMessages.isEmpty()) {
-           log.info("Payment is cancelled for order id: {}", payment.getOrderId().getValue());
+           log.info("Payment is cancelled for booking id: {}", payment.getBookingId().getValue());
            payment.updateStatus(PaymentStatus.CANCELLED);
            return new PaymentCancelledEvent(payment, ZonedDateTime.now(ZoneId.of(UTC)));
        } else {
-           log.info("Payment cancellation is failed for order id: {}", payment.getOrderId().getValue());
+           log.info("Payment cancellation is failed for booking id: {}", payment.getBookingId().getValue());
            payment.updateStatus(PaymentStatus.FAILED);
            return new PaymentFailedEvent(payment, ZonedDateTime.now(ZoneId.of(UTC)), failureMessages);
        }

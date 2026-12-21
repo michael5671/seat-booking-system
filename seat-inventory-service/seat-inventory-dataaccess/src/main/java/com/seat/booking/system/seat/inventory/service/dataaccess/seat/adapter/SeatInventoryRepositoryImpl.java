@@ -71,12 +71,10 @@ class SeatInventoryRepositoryImpl implements SeatInventoryRepository {
 
     @Override
     public void assignSeats(UUID bookingId, UUID performanceId, List<String> codes) {
-        var allocation = seats.findSeatsForUpdate(performanceId, codes);
-        if (allocation.size() != codes.size()
-                || allocation.stream().anyMatch(seat -> seat.getState() != SeatState.AVAILABLE)) {
+        int assigned = seats.assignAvailableSeats(bookingId, performanceId, codes);
+        if (assigned != codes.size()) {
             throw new IllegalStateException("Seat allocation changed during hold");
         }
-        allocation.forEach(seat -> seat.holdFor(bookingId));
     }
 
     @Override

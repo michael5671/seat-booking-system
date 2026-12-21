@@ -1,0 +1,23 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>payment service flow</title><style>body{margin:0;padding:32px;background:#f8fafc;color:#17233b;font-family:Arial,sans-serif}main{max-width:1100px;margin:auto}h1{font-size:20px;margin:0 0 20px}svg{display:block;width:100%;height:auto;border:1px solid #dbe3ed;border-radius:8px}@media(max-width:700px){body{padding:12px}svg{min-width:700px}main{overflow-x:auto}}</style></head><body><main><h1>payment service flow</h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 455" role="img" aria-labelledby="t d">
+  <title id="t">Booking payment and seat confirmation</title>
+  <desc id="d">After seats are held, Booking requests payment. Payment responds. Booking then confirms or releases the seats in Inventory and issues tickets only after confirmation.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#64748b"/></marker></defs>
+  <rect width="1080" height="455" fill="#f8fafc"/>
+  <text x="32" y="45" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17233b">Payment and seat confirmation</text>
+  <text x="32" y="72" font-family="Arial,sans-serif" font-size="13" fill="#52637b">Kafka carries booking-keyed commands and outcomes between the three services.</text>
+  <g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M230 203 H260"/><path d="M450 203 H480"/><path d="M670 203 H700"/><path d="M890 203 H920"/>
+    <path d="M1015 244 V350 H816"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="40" y="160" width="190" height="84" rx="8" fill="#e8f0ff" stroke="#2563eb" stroke-width="2"/><text x="135" y="193" fill="#17233b" font-size="16" font-weight="700">Booking</text><text x="135" y="218" fill="#52637b" font-size="12">seats HELD</text>
+    <rect x="260" y="160" width="190" height="84" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="355" y="193" fill="#17233b" font-size="16" font-weight="700">Kafka</text><text x="355" y="218" fill="#52637b" font-size="12">payment request</text>
+    <rect x="480" y="160" width="190" height="84" rx="8" fill="#fff" stroke="#94a3b8"/><text x="575" y="193" fill="#17233b" font-size="16" font-weight="700">Payment</text><text x="575" y="218" fill="#52637b" font-size="12">credit + outbox</text>
+    <rect x="700" y="160" width="190" height="84" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="795" y="193" fill="#17233b" font-size="16" font-weight="700">Kafka</text><text x="795" y="218" fill="#52637b" font-size="12">payment response</text>
+    <rect x="920" y="160" width="150" height="84" rx="8" fill="#e8f0ff" stroke="#2563eb" stroke-width="2"/><text x="995" y="193" fill="#17233b" font-size="16" font-weight="700">Booking</text><text x="995" y="218" fill="#52637b" font-size="12">Saga decision</text>
+    <rect x="626" y="315" width="190" height="70" rx="8" fill="#fff" stroke="#94a3b8"/><text x="721" y="344" fill="#17233b" font-size="16" font-weight="700">Seat Inventory</text><text x="721" y="367" fill="#52637b" font-size="12">CONFIRM or RELEASE</text>
+  </g>
+  <text x="40" y="120" font-family="Arial,sans-serif" font-size="13" fill="#52637b">COMPLETED: confirm seats, then issue tickets. FAILED: release seats. Late success after expiry: cancel payment.</text>
+  <text x="40" y="428" font-family="Arial,sans-serif" font-size="12" fill="#52637b">Booking, Payment, and Inventory each commit their state and outbox message in the same database transaction.</text>
+</svg>
+</main></body></html>

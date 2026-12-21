@@ -1,0 +1,22 @@
+package com.seat.booking.system.booking.service.dataaccess.outbox.repository;
+
+import com.seat.booking.system.booking.service.dataaccess.outbox.entity.PaymentRequestOutboxEntity;
+import com.seat.booking.system.outbox.OutboxStatus;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface PaymentRequestOutboxJpaRepository extends JpaRepository<PaymentRequestOutboxEntity, UUID> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    List<PaymentRequestOutboxEntity> findTop50ByOutboxStatusOrderByCreatedAtAscIdAsc(OutboxStatus status);
+
+    @Modifying
+    @Query("delete from PaymentRequestOutboxEntity entry where entry.outboxStatus = :status")
+    int deleteByOutboxStatus(@Param("status") OutboxStatus status);
+}

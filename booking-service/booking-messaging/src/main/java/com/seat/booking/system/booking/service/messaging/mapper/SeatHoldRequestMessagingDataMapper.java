@@ -24,7 +24,7 @@ public class SeatHoldRequestMessagingDataMapper {
             throw new IllegalStateException("Could not read SeatHoldRequestEventPayload JSON", failure);
         }
         return new SeatHoldMessage(payload.messageId().toString(), payload.bookingId().toString(),
-                payload.performanceId().toString(), SeatHoldAction.HOLD, payload.seats(),
+                payload.performanceId().toString(), SeatHoldAction.valueOf(payload.action().name()), payload.seats(),
                 payload.amountMinor(), payload.currency(), null, null);
     }
 }

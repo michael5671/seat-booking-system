@@ -1,11 +1,11 @@
 package com.seat.booking.system.payment.service.messaging.mapper;
 
-import com.seat.booking.system.domain.valueobject.PaymentOrderStatus;
-import com.seat.booking.system.kafka.order.avro.model.PaymentRequestAvroModel;
-import com.seat.booking.system.kafka.order.avro.model.PaymentResponseAvroModel;
-import com.seat.booking.system.kafka.order.avro.model.PaymentStatus;
+import com.seat.booking.system.domain.valueobject.PaymentRequestStatus;
+import com.seat.booking.system.kafka.ticket.avro.model.PaymentRequestAvroModel;
+import com.seat.booking.system.kafka.ticket.avro.model.PaymentResponseAvroModel;
+import com.seat.booking.system.kafka.ticket.avro.model.PaymentStatus;
 import com.seat.booking.system.payment.service.domain.dto.PaymentRequest;
-import com.seat.booking.system.payment.service.domain.outbox.model.OrderEventPayload;
+import com.seat.booking.system.payment.service.domain.outbox.model.BookingEventPayload;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -18,25 +18,25 @@ public class PaymentMessagingDataMapper {
                 .id(paymentRequestAvroModel.getId())
                 .sagaId(paymentRequestAvroModel.getSagaId())
                 .customerId(paymentRequestAvroModel.getCustomerId())
-                .orderId(paymentRequestAvroModel.getOrderId())
+                .bookingId(paymentRequestAvroModel.getBookingId())
                 .price(paymentRequestAvroModel.getPrice())
                 .createdAt(paymentRequestAvroModel.getCreatedAt())
-                .paymentOrderStatus(PaymentOrderStatus.valueOf(paymentRequestAvroModel.getPaymentOrderStatus().name()))
+                .paymentRequestStatus(PaymentRequestStatus.valueOf(paymentRequestAvroModel.getPaymentRequestStatus().name()))
                 .build();
     }
 
-    public PaymentResponseAvroModel orderEventPayloadToPaymentResponseAvroModel(String sagaId,
-                                                                                OrderEventPayload orderEventPayload) {
+    public PaymentResponseAvroModel bookingEventPayloadToPaymentResponseAvroModel(String sagaId,
+                                                                                BookingEventPayload bookingEventPayload) {
         return PaymentResponseAvroModel.newBuilder()
                 .setId(UUID.randomUUID().toString())
                 .setSagaId(sagaId)
-                .setPaymentId(orderEventPayload.getPaymentId())
-                .setCustomerId(orderEventPayload.getCustomerId())
-                .setOrderId(orderEventPayload.getOrderId())
-                .setPrice(orderEventPayload.getPrice())
-                .setCreatedAt(orderEventPayload.getCreatedAt().toInstant())//??
-                .setPaymentStatus(PaymentStatus.valueOf(orderEventPayload.getPaymentStatus()))
-                .setFailureMessages(orderEventPayload.getFailureMessages())
+                .setPaymentId(bookingEventPayload.getPaymentId())
+                .setCustomerId(bookingEventPayload.getCustomerId())
+                .setBookingId(bookingEventPayload.getBookingId())
+                .setPrice(bookingEventPayload.getPrice())
+                .setCreatedAt(bookingEventPayload.getCreatedAt().toInstant())//??
+                .setPaymentStatus(PaymentStatus.valueOf(bookingEventPayload.getPaymentStatus()))
+                .setFailureMessages(bookingEventPayload.getFailureMessages())
                 .build();
     }
 }

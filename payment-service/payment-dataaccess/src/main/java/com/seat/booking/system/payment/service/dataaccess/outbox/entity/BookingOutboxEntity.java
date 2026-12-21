@@ -14,9 +14,9 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "order_outbox")
+@Table(name = "booking_outbox")
 @Entity
-public class OrderOutboxEntity {
+public class BookingOutboxEntity {
 
     @Id
     private UUID id;
@@ -37,7 +37,7 @@ public class OrderOutboxEntity {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        OrderOutboxEntity that = (OrderOutboxEntity) o;
+        BookingOutboxEntity that = (BookingOutboxEntity) o;
         return id.equals(that.id);
     }
 

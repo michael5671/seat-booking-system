@@ -3,7 +3,7 @@ package com.seat.booking.system.payment.service.domain.entity;
 import com.seat.booking.system.domain.entity.AggregateRoot;
 import com.seat.booking.system.domain.valueobject.CustomerId;
 import com.seat.booking.system.domain.valueobject.Money;
-import com.seat.booking.system.domain.valueobject.OrderId;
+import com.seat.booking.system.domain.valueobject.BookingId;
 import com.seat.booking.system.domain.valueobject.PaymentStatus;
 import com.seat.booking.system.payment.service.domain.valueobject.PaymentId;
 
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 public class Payment extends AggregateRoot<PaymentId> {
 
-    private final OrderId orderId;
+    private final BookingId bookingId;
     private final CustomerId customerId;
     private final Money price;
 
@@ -38,7 +38,7 @@ public class Payment extends AggregateRoot<PaymentId> {
 
     private Payment(Builder builder) {
         setId(builder.paymentId);
-        orderId = builder.orderId;
+        bookingId = builder.bookingId;
         customerId = builder.customerId;
         price = builder.price;
         paymentStatus = builder.paymentStatus;
@@ -50,8 +50,8 @@ public class Payment extends AggregateRoot<PaymentId> {
     }
 
 
-    public OrderId getOrderId() {
-        return orderId;
+    public BookingId getBookingId() {
+        return bookingId;
     }
 
     public CustomerId getCustomerId() {
@@ -72,7 +72,7 @@ public class Payment extends AggregateRoot<PaymentId> {
 
     public static final class Builder {
         private PaymentId paymentId;
-        private OrderId orderId;
+        private BookingId bookingId;
         private CustomerId customerId;
         private Money price;
         private PaymentStatus paymentStatus;
@@ -86,8 +86,8 @@ public class Payment extends AggregateRoot<PaymentId> {
             return this;
         }
 
-        public Builder orderId(OrderId val) {
-            orderId = val;
+        public Builder bookingId(BookingId val) {
+            bookingId = val;
             return this;
         }
 

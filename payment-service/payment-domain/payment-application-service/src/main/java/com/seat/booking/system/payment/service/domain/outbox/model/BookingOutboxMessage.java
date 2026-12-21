@@ -12,7 +12,7 @@ import java.util.UUID;
 @Getter
 @Builder
 @AllArgsConstructor
-public class OrderOutboxMessage {
+public class BookingOutboxMessage {
     private UUID id;
     private UUID sagaId;
     private ZonedDateTime createdAt;

@@ -14,12 +14,14 @@ CREATE TABLE "payment".payments
 (
     id uuid NOT NULL,
     customer_id uuid NOT NULL,
-    order_id uuid NOT NULL,
+    booking_id uuid NOT NULL,
     price numeric(10,2) NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL,
     status payment_status NOT NULL,
     CONSTRAINT payments_pkey PRIMARY KEY (id)
 );
+
+CREATE UNIQUE INDEX payment_booking_id_unique ON "payment".payments (booking_id);
 
 DROP TABLE IF EXISTS "payment".credit_entry CASCADE;
 
@@ -49,9 +51,9 @@ CREATE TABLE "payment".credit_history
 DROP TYPE IF EXISTS outbox_status;
 CREATE TYPE outbox_status AS ENUM ('STARTED', 'COMPLETED', 'FAILED');
 
-DROP TABLE IF EXISTS "payment".order_outbox CASCADE;
+DROP TABLE IF EXISTS "payment".booking_outbox CASCADE;
 
-CREATE TABLE "payment".order_outbox
+CREATE TABLE "payment".booking_outbox
 (
     id uuid NOT NULL,
     saga_id uuid NOT NULL,
@@ -62,13 +64,13 @@ CREATE TABLE "payment".order_outbox
     outbox_status outbox_status NOT NULL,
     payment_status payment_status NOT NULL,
     version integer NOT NULL,
-    CONSTRAINT order_outbox_pkey PRIMARY KEY (id)
+    CONSTRAINT booking_outbox_pkey PRIMARY KEY (id)
 );
 
-CREATE INDEX "payment_order_outbox_saga_status"
-    ON "payment".order_outbox
+CREATE INDEX "payment_booking_outbox_saga_status"
+    ON "payment".booking_outbox
     (type, payment_status);
 
-CREATE UNIQUE INDEX "payment_order_outbox_saga_id_payment_status_outbox_status"
-    ON "payment".order_outbox
+CREATE UNIQUE INDEX "payment_booking_outbox_saga_id_payment_status_outbox_status"
+    ON "payment".booking_outbox
     (type, saga_id, payment_status, outbox_status);

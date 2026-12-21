@@ -1,5 +1,5 @@
 package com.seat.booking.system.domain.valueobject;
 
-public enum PaymentOrderStatus {
+public enum PaymentRequestStatus {
     PENDING, CANCELLED
 }

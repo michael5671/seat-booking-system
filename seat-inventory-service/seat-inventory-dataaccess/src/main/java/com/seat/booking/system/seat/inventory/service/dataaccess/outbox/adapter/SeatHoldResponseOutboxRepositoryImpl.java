@@ -7,7 +7,7 @@ import com.seat.booking.system.seat.inventory.service.domain.outbox.model.SeatHo
 import com.seat.booking.system.seat.inventory.service.domain.ports.output.repository.SeatHoldResponseOutboxRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
+import java.util.List;
 
 @Repository
 public class SeatHoldResponseOutboxRepositoryImpl implements SeatHoldResponseOutboxRepository {
@@ -25,9 +25,11 @@ public class SeatHoldResponseOutboxRepositoryImpl implements SeatHoldResponseOut
     }
 
     @Override
-    public Optional<SeatHoldResponseOutboxMessage> findNextByOutboxStatus(OutboxStatus status) {
-        return repository.findFirstByOutboxStatusOrderByCreatedAtAscIdAsc(status)
-                .map(mapper::outboxEntityToOutboxMessage);
+    public List<SeatHoldResponseOutboxMessage> findBatchByOutboxStatus(OutboxStatus status) {
+        return repository.findTop50ByOutboxStatusOrderByCreatedAtAscIdAsc(status)
+                .stream()
+                .map(mapper::outboxEntityToOutboxMessage)
+                .toList();
     }
 
     @Override

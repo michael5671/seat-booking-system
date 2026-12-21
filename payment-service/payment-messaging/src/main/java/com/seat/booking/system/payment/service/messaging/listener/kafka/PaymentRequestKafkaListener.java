@@ -1,8 +1,8 @@
 package com.seat.booking.system.payment.service.messaging.listener.kafka;
 
 import com.seat.booking.system.kafka.consumer.KafkaConsumer;
-import com.seat.booking.system.kafka.order.avro.model.PaymentOrderStatus;
-import com.seat.booking.system.kafka.order.avro.model.PaymentRequestAvroModel;
+import com.seat.booking.system.kafka.ticket.avro.model.PaymentRequestStatus;
+import com.seat.booking.system.kafka.ticket.avro.model.PaymentRequestAvroModel;
 import com.seat.booking.system.payment.service.domain.exception.PaymentApplicationServiceException;
 import com.seat.booking.system.payment.service.domain.exception.PaymentNotFoundException;
 import com.seat.booking.system.payment.service.domain.ports.input.message.listener.PaymentRequestMessageListener;
@@ -47,12 +47,12 @@ public class PaymentRequestKafkaListener implements KafkaConsumer<PaymentRequest
 
         messages.forEach(paymentRequestAvroModel -> {
             try {
-                if (PaymentOrderStatus.PENDING == paymentRequestAvroModel.getPaymentOrderStatus()) {
-                    log.info("Processing payment for order id: {}", paymentRequestAvroModel.getOrderId());
+                if (PaymentRequestStatus.PENDING == paymentRequestAvroModel.getPaymentRequestStatus()) {
+                    log.info("Processing payment for booking id: {}", paymentRequestAvroModel.getBookingId());
                     paymentRequestMessageListener.completePayment(paymentMessagingDataMapper
                             .paymentRequestAvroModelToPaymentRequest(paymentRequestAvroModel));
-                } else if(PaymentOrderStatus.CANCELLED == paymentRequestAvroModel.getPaymentOrderStatus()) {
-                    log.info("Cancelling payment for order id: {}", paymentRequestAvroModel.getOrderId());
+                } else if(PaymentRequestStatus.CANCELLED == paymentRequestAvroModel.getPaymentRequestStatus()) {
+                    log.info("Cancelling payment for booking id: {}", paymentRequestAvroModel.getBookingId());
                     paymentRequestMessageListener.cancelPayment(paymentMessagingDataMapper
                             .paymentRequestAvroModelToPaymentRequest(paymentRequestAvroModel));
                 }
@@ -62,15 +62,15 @@ public class PaymentRequestKafkaListener implements KafkaConsumer<PaymentRequest
                         PSQLState.UNIQUE_VIOLATION.getState().equals(sqlException.getSQLState())) {
                     //NO-OP for unique constraint exception
                     log.error("Caught unique constraint exception with sql state: {} " +
-                                    "in PaymentRequestKafkaListener for order id: {}",
-                            sqlException.getSQLState(), paymentRequestAvroModel.getOrderId());
+                                    "in PaymentRequestKafkaListener for booking id: {}",
+                            sqlException.getSQLState(), paymentRequestAvroModel.getBookingId());
                 } else {
                     throw new PaymentApplicationServiceException("Throwing DataAccessException in" +
                             " PaymentRequestKafkaListener: " + e.getMessage(), e);
                 }
             } catch (PaymentNotFoundException e) {
                 //NO-OP for PaymentNotFoundException
-                log.error("No payment found for order id: {}", paymentRequestAvroModel.getOrderId());
+                log.error("No payment found for booking id: {}", paymentRequestAvroModel.getBookingId());
             }
         });
 

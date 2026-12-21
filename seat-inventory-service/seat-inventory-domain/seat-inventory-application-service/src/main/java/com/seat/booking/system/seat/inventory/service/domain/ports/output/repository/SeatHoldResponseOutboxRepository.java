@@ -3,10 +3,10 @@ package com.seat.booking.system.seat.inventory.service.domain.ports.output.repos
 import com.seat.booking.system.outbox.OutboxStatus;
 import com.seat.booking.system.seat.inventory.service.domain.outbox.model.SeatHoldResponseOutboxMessage;
 
-import java.util.Optional;
+import java.util.List;
 
 public interface SeatHoldResponseOutboxRepository {
     void save(SeatHoldResponseOutboxMessage message);
-    Optional<SeatHoldResponseOutboxMessage> findNextByOutboxStatus(OutboxStatus status);
+    List<SeatHoldResponseOutboxMessage> findBatchByOutboxStatus(OutboxStatus status);
     int deleteByOutboxStatus(OutboxStatus status);
 }

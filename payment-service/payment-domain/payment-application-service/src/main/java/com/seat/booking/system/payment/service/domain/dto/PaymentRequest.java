@@ -1,6 +1,6 @@
 package com.seat.booking.system.payment.service.domain.dto;
 
-import com.seat.booking.system.domain.valueobject.PaymentOrderStatus;
+import com.seat.booking.system.domain.valueobject.PaymentRequestStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -14,13 +14,13 @@ import java.time.Instant;
 public class PaymentRequest {
     private String id;
     private String sagaId;
-    private String orderId;
+    private String bookingId;
     private String customerId;
     private BigDecimal price;
     private Instant createdAt;
-    private PaymentOrderStatus paymentOrderStatus;
+    private PaymentRequestStatus paymentRequestStatus;
 
-    public void setPaymentOrderStatus(PaymentOrderStatus paymentOrderStatus) {
-        this.paymentOrderStatus = paymentOrderStatus;
+    public void setPaymentRequestStatus(PaymentRequestStatus paymentRequestStatus) {
+        this.paymentRequestStatus = paymentRequestStatus;
     }
 }

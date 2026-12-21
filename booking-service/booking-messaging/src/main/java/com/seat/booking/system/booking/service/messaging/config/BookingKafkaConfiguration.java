@@ -14,6 +14,8 @@ import java.util.Map;
 public class BookingKafkaConfiguration {
     public static final String COMMANDS = "ticket-seat-hold-commands";
     public static final String RESULTS = "ticket-seat-hold-results";
+    public static final String PAYMENT_REQUESTS = "ticket-payment-request";
+    public static final String PAYMENT_RESULTS = "ticket-payment-response";
 
     @Bean
     KafkaAdmin ticketKafkaAdmin(KafkaConfigData configuration) {
@@ -23,7 +25,8 @@ public class BookingKafkaConfiguration {
 
     @Bean
     KafkaAdmin.NewTopics ticketTopics(KafkaConfigData configuration) {
-        return new KafkaAdmin.NewTopics(topic(COMMANDS, configuration), topic(RESULTS, configuration));
+        return new KafkaAdmin.NewTopics(topic(COMMANDS, configuration), topic(RESULTS, configuration),
+                topic(PAYMENT_REQUESTS, configuration), topic(PAYMENT_RESULTS, configuration));
     }
 
     private NewTopic topic(String name, KafkaConfigData configuration) {

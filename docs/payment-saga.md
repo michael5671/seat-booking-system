@@ -1,31 +1,15 @@
-# Planned Payment Saga
+# Booking payment Saga
 
-Booking currently ends at `PENDING_PAYMENT` or hold expiry. The following workflow is a design for the next phase.
+Booking coordinates payment and seat confirmation by booking ID. Payment uses the lecture's credit ledger and transactional outbox pattern; no external payment provider is connected.
 
-```mermaid
-sequenceDiagram
-    participant B as Booking Saga
-    participant I as Seat Inventory
-    participant P as Payment
+![Booking and Payment message flow](diagrams/payment-service-flow.svg)
 
-    B->>I: Hold requested seats
-    I-->>B: Seats held with quote and expiry
-    B->>P: Charge accepted amount for booking
-    alt Payment rejected
-        P-->>B: Payment failed
-        B->>I: Release hold
-    else Payment succeeds
-        P-->>B: Payment succeeded
-        B->>I: Confirm hold for the same booking
-        alt Active hold confirmed
-            I-->>B: Seats confirmed
-            B->>B: Commit confirmed booking and tickets
-        else Hold expired or confirmation definitively rejected
-            I-->>B: Confirmation rejected
-            B->>P: Refund captured payment
-            P-->>B: Refund outcome
-        end
-    end
-```
+[Open flow diagram](diagrams/payment-service-flow.html) · [SVG](diagrams/payment-service-flow.svg)
 
-Booking will coordinate the Saga by booking ID. Payment and refund operations need persisted idempotency keys. If the payment or seat confirmation result is uncertain, reconcile it with the owning service before compensating. Emit tickets only after successful payment and confirmed seats, with a uniqueness rule per booking item.
+1. Inventory returns `HELD`. Booking records `PENDING_PAYMENT` and a `PENDING` payment request in the same transaction. Its outbox publishes to `ticket-payment-request`.
+2. Payment debits customer credit or records `FAILED`, then saves a response in `payment.booking_outbox` within its transaction. The Payment outbox publisher sends it to `ticket-payment-response`.
+3. On `COMPLETED`, Booking records `CONFIRMING_SEATS` and a `CONFIRM` seat command. Inventory marks the held seats `BOOKED`; Booking receives `CONFIRMED` and issues one ticket per seat.
+4. On `FAILED`, Booking sends `RELEASE`. Inventory returns the seats to `AVAILABLE`; Booking ends at `PAYMENT_FAILED`.
+5. If a hold expires before a successful payment response, Booking sends a `CANCELLED` payment request. Payment restores credit and returns `CANCELLED`; Booking ends at `REFUNDED`.
+
+Kafka uses booking ID as the key. Inventory deduplicates commands by message ID, while Booking guards state transitions and stores tickets with a unique booking-and-seat key. A late or repeated response cannot issue another ticket. The late-payment refund branch is covered by Saga unit tests; the successful and failed-payment branches were verified against PostgreSQL and Kafka.
